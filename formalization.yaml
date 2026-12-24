@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Vieta-Jumping Representation Formula and Infinite Chebyshev Collision Exclusion for Mutual Square-Roots-of-Unity Chains"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    studying the mutual divisibility set A(n) = {1 <= a < n : n | a^2 - 1 and a | n^2 - 1}
+    (Cherukupally, arXiv:2603.17434; FormalConjectures/Arxiv/2603.17434/SquareRootsOfUnityChains.lean).
+    Establishes: (1) complete Vieta-jumping descent proving the exact representation formula
+    |A(n)| = 2 + |R(n)| for all n >= 3 in terms of second-kind Chebyshev/Lucas sequences
+    X_{i+2}(k) = k X_{i+1}(k) - X_i(k) (k >= 3, r >= 3); (2) the exact global equivalence
+    between the open conjecture (forall n, |A(n)| <= 3) and distinct-index Chebyshev
+    non-collision (X_r(u) != X_s(v) for all u, v >= 3 and 3 <= r < s); (3) unconditional
+    exclusion of the infinite collision family X_3(u) != X_{4s+1}(v) for all u, v >= 3 and
+    s >= 1 via coprime square-factorization and the gap-2 square impossibility x^2 != w^2 + 2;
+    and (4) sharpness |A(8)| = 3.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B37", "11D09", "11A05"]
+
+sources:
+  - title: "Vieta-Jumping Representation Formula and Chebyshev Collision Exclusion for Mutual Square-Roots-of-Unity Chains"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original formalization of the exact Vieta-Chebyshev bijection |A(n)| = 2 + |R(n)|,
+      the global Chebyshev non-collision characterization of |A(n)| <= 3, and the infinite
+      Diophantine exclusion X_3(u) != X_{4s+1}(v).
+  - title: "On the size of {a : 1 <= a < n, n | a^2 - 1, a | n^2 - 1} for number n: Connections to Fibonacci-like Sequences and Twin Primes"
+    authors:
+      - "Srikanth Cherukupally"
+    id: "https://arxiv.org/abs/2603.17434"
+    type: "paper"
+    location: "arXiv:2603.17434 [math.NT], March 2026"
+    relationship: "background"
+    note: "Introduces A(n), proves |A(n)| = 2 for odd prime powers, and conjectures |A(n)| <= 3 for all n."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.17434/SquareRootsOfUnityChains.lean"
+    relationship: "adapts"
+    note: >-
+      Uses the exact upstream definition A(n) = (Finset.Ioo 0 n).filter (...) and reduces the
+      open conjecture card_A_le_three to pairwise Chebyshev sequence non-collision while
+      unconditionally ruling out the infinite family (r, s) = (3, 4s + 1).
+
+status:
+  scope: >-
+    Unconditionally proves all four advertised structural, equivalence, and infinite-family
+    collision-exclusion theorems with zero sorry, zero native_decide, and only standard Lean
+    axioms. The full conjecture |A(n)| <= 3 across arbitrary pairs of Chebyshev degrees
+    (3 <= r < s outside the excluded families) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Large-scale Chebyshev branch collision scan up to 10^28 confirming zero counterexamples,
+        followed by complete Lean 4.37.1 + Mathlib v4.37.1 formalization of Vieta root-flipping
+        descent, predecessor injectivity, and coprime Chebyshev addition identities verified
+        via lake comparator (Lean kernel, con-ron, and NanoDa).
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux 64 GB verification node + Windows workstation"
+      prompting_notes: >-
+        Formulated the predecessor map (k, r) -> X_k(r - 1) on R(n) and proved both surjectivity
+        onto M(n) = A(n) \ {1, n - 1} by Vieta descent and injectivity by strict base monotonicity.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    None on A(n): A(n) matches FormalConjectures/Arxiv/2603.17434/SquareRootsOfUnityChains.lean
+    character-for-character.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii prior to submission: verified exact definitional
+    identity of A(n) with FormalConjectures/Arxiv/2603.17434/SquareRootsOfUnityChains.lean,
+    audited all modules for zero sorry, zero native_decide, and standard axioms, and verified
+    replay via lake comparator.
+
+alignment:
+  namespace: "SquareRootsUnityChains"
+  statements:
+    - source: "Exact Vieta-jumping representation formula |A(n)| = 2 + |R(n)| for all n >= 3"
+      lean: "SquareRootsUnityChains.card_formula"
+      module: "Solution"
+      status: "proved"
+      note: "Proves (A n).card = 2 + (R n).card for all n >= 3."
+    - source: "Global equivalence between (forall n, |A(n)| <= 3) and Chebyshev non-collision"
+      lean: "SquareRootsUnityChains.card_A_le_three_iff"
+      module: "Solution"
+      status: "proved"
+      note: "Proves (forall n, (A n).card <= 3) <-> (forall u v r s, 3 <= u -> 3 <= v -> 3 <= r -> r < s -> X u r != X v s)."
+    - source: "Infinite Chebyshev collision exclusion X_3(u) != X_{4s+1}(v)"
+      lean: "SquareRootsUnityChains.no_collision_3_4s1"
+      module: "Solution"
+      status: "proved"
+      note: "Proves X u 3 != X v (4 * s + 1) for all u >= 3, v >= 3, s >= 1."
+    - source: "Sharpness |A(8)| = 3 and uniform lower bound 3 <= C"
+      lean: "SquareRootsUnityChains.sharp_eight_and_uniform_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves (A 8).card = 3 and 3 <= C for any uniform bound C."
+
+acknowledgements: >-
+  Srikanth Cherukupally for posing the mutual divisibility conjecture (arXiv:2603.17434),
+  the Google DeepMind Formal Conjectures authors, and the Lean 4, Mathlib4,
+  leanprover/comparator, and Palomar Registry maintainers.

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SquareRootsUnityChains.card_formula",
+    "SquareRootsUnityChains.card_A_le_three_iff",
+    "SquareRootsUnityChains.no_collision_3_4s1",
+    "SquareRootsUnityChains.sharp_eight_and_uniform_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
